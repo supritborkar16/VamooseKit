@@ -43,10 +43,10 @@ table { width: 100%; border-collapse: collapse; margin-top: 20px; } th, td { tex
 <body>
 <main>
 <h1>Start here</h1>
-<p class="lead">This drive keeps a safe copy of your files and can put them back later. It works without internet, without AI and without installing anything.</p>
+<p class="lead">This drive keeps a safe copy of your files, so you can copy them back later. It works without internet and without installing anything.</p>
 <nav class="ways" aria-label="What do you want to do?">
   <a href="#save"><b>Save my files</b><span>Copy this PC to the drive, 6 steps</span></a>
-  <a href="#back"><b>Get my files back</b><span>After a reset, or on another PC, 5 steps</span></a>
+  <a href="#back"><b>Get my files back</b><span>After a reset, or on another PC, 4 steps</span></a>
 </nav>
 
 <h2 id="save">Save my files</h2>
@@ -75,21 +75,19 @@ table { width: 100%; border-collapse: collapse; margin-top: 20px; } th, td { tex
 </ol>
 
 <h2 id="back">Get my files back</h2>
-<p>This part is in the kit's older menu, which works with the keyboard.</p>
-<ol class="steps" data-list="back">
-  <li><div class="card"><div class="head"><h3>Open the full menu</h3><span class="net">No internet</span></div>
-    <p>Plug in the drive. Go one folder up from this page and double-click <span class="press">Start.bat</span></p></div></li>
+<p>A backup is a normal folder with normal files. You copy back what you need, on any PC.</p>
+<ol class="steps" data-list="files-back">
   <li><div class="card"><div class="head"><h3>Find your backup</h3><span class="net">No internet</span></div>
-    <p>Press <span class="press">6</span> and then <span class="press">R</span>. Choose your backup with the arrow keys and press <span class="press">Enter</span></p></div></li>
-  <li><div class="card"><div class="head"><h3>Choose what comes back</h3><span class="net">No internet</span></div>
-    <p>Everything is switched on. <span class="press">Enter</span> switches a row off or on. Press <span class="press">S</span> to go on.</p>
-    <p>Nothing is written yet. The kit first compares the backup with this PC.</p></div></li>
-  <li><div class="card"><div class="head"><h3>Put it back</h3><span class="net">No internet</span></div>
-    <ul><li><b>Missing files</b> go back to their own place.</li><li><b>Files that are the same</b> are left alone.</li><li><b>Files that are different</b> are listed. You choose: keep both, skip or replace.</li></ul>
-    <p>Close your apps, then press <span class="press">S</span> to start.</p></div></li>
+    <p>Plug in the drive and open the folder <span class="press">PC backups</span>. Each backup has the name of the PC and the date it was started.</p></div></li>
+  <li><div class="card"><div class="head"><h3>Open the folder "files"</h3><span class="net">No internet</span></div>
+    <p>Inside is one folder for each thing you saved, such as Documents, Desktop or Pictures.</p>
+    <p class="check"><b>Not sure what is in it?</b> Open <span class="press">Summary.txt</span>. It lists what was saved and what was not.</p></div></li>
+  <li><div class="card"><div class="head"><h3>Copy your files back</h3><span class="net">No internet</span></div>
+    <p>Copy what you need to the same place on the PC, for example "Documents" to your Documents folder.</p>
+    <p class="check"><b>Careful:</b> if Windows says a file is there already, choose "Compare info for both files" before you replace it.</p></div></li>
   <li><div class="card"><div class="head"><h3>Install your apps again</h3><span class="net yes">Needs internet</span></div>
-    <p>Only after a reset. Go back to the page where you chose what comes back, and press <span class="press">A</span> to see the list of your apps. The kit asks before it downloads anything.</p>
-    <p>Then sign in to your apps again. Passwords and sign-ins are never in a backup.</p></div></li>
+    <p>Only after a reset. The folder "apps" has a list of the names. If "winget.json" is in it too, Windows can install most of them: right-click an empty spot in the folder "apps", choose "Open in Terminal" and type <span class="press">winget import -i winget.json --ignore-unavailable --ignore-versions</span></p>
+    <p>Then sign in to your apps again. Known passwords and sign-ins are left out of a backup.</p></div></li>
 </ol>
 
 <h2>What needs internet?</h2>
@@ -105,7 +103,6 @@ table { width: 100%; border-collapse: collapse; margin-top: 20px; } th, td { tex
     <tr><td>Putting those files in Google Drive</td><td class="yes">Needed</td></tr>
     <tr><td>Getting OneDrive files onto this PC, so they can be saved</td><td class="yes">Needed</td></tr>
     <tr><td>Installing your apps again after a reset</td><td class="yes">Needed</td></tr>
-    <tr><td>The AI helper, news and weather in the full menu. You can leave these alone</td><td class="yes">Needed</td></tr>
   </tbody>
 </table>
 
@@ -116,7 +113,7 @@ table { width: 100%; border-collapse: collapse; margin-top: 20px; } th, td { tex
   <details><summary>I pulled the drive out too early</summary><p>Plug it in and start again. What was saved stays saved, and it goes on from there.</p></details>
   <details><summary>The page says the helper does not answer</summary><p>The small window was closed. Double-click "Open USB Kit" again.</p></details>
   <details><summary>Nothing opens when I double-click</summary><p>Some school and work PCs do not allow scripts. Use another PC. To get files back there, open the folder "PC backups", then your backup, then "files", and copy them by hand.</p></details>
-  <details><summary>What is in all these folders?</summary><p>START HERE is this page. Open USB Kit starts the kit. "For Google Drive" holds files you dropped for Drive. "app" is the program itself: leave it alone. One folder up, "PC backups" holds your backups, and "KIT" and "Start.bat" are the full menu.</p></details>
+  <details><summary>What is in all these folders?</summary><p>START HERE is this page. Open USB Kit starts the kit. "For Google Drive" holds files you dropped for Drive. "app" is the program itself: leave it alone. "PC backups" holds your backups. It appears after the first one.</p></details>
 </div>
 </main>
 <script>

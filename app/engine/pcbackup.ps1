@@ -172,7 +172,7 @@ function Write-PcbSummary($dir, $info, $parts, $all, $run, $apps, $bad, $speedNo
         Get-PcbNotes @($notes | Where-Object { $_.Kind -in 'cloud', 'again', 'link' })
         ''
         'PUTTING IT BACK'
-        '  Start the kit, 6 Backup, R. Or copy files by hand from the folder "files".'
+        '  Copy files by hand from the folder "files". With the full USB Kit menu you can also press 6, then R.'
         '  Firefox: Bookmarks, Manage bookmarks, Import and Backup, Restore, and choose the newest file from "files\Bookmarks Firefox ...".')
     $file = Join-Path $dir 'Summary.txt'; [IO.File]::WriteAllLines($file, [string[]]$text, (New-Object Text.UTF8Encoding $true)); $file
 }

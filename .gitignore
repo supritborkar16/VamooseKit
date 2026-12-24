@@ -1,3 +1,10 @@
-# Private: your choices, and files waiting for Google Drive
-/app/data/
+# Private: backups, your choices, and files waiting for Google Drive
+/PC backups/
 /For Google Drive/
+/app/data/
+
+# Windows
+System Volume Information/
+$RECYCLE.BIN/
+Thumbs.db
+desktop.ini
