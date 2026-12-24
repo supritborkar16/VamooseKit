@@ -1,6 +1,6 @@
 # USB Kit V2
 
-The kit as a page in your browser. Double-click `Open USB Kit.bat`. New here? Open `START HERE.html`. Keep this folder next to the `KIT` folder: V2 uses its backup engine.
+The kit as a page in your browser. Double-click `Open USB Kit.bat`. New here? Open `START HERE.html`.
 
 A small helper window opens, minimized. It does the copying, so leave it open. Press **Finish** on the page when you are done.
 It works without internet and without installing anything.
@@ -12,11 +12,11 @@ It works without internet and without installing anything.
 3. Press **Start backup**. While it copies, you can switch on more and add it. It is saved next.
 4. The finished screen lists what is safely copied, what could not be, and what you did not choose.
 
-- Backups go in `PC backups` on the drive, in the same form as those of the terminal kit. Each version can go on with one of the other.
+- Backups go in `PC backups`, in this folder. If the full USB Kit (a `KIT` folder) is next to this folder, both use the `PC backups` there.
 - Next time only new and changed files are copied. A changed file replaces its older copy.
-- Every copy is read back and compared. Passwords, keys, sign-ins, Windows and programs are left out.
+- Every copy is read back and compared. Known places of passwords, keys and sign-ins, Windows and programs are left out.
 - There is no password on a backup.
-- To put files back, open the full kit menu, press 6, then R.
+- To put files back, copy them by hand from the folder `files` in the backup.
 
 ## Google Drive
 
@@ -35,6 +35,7 @@ If the Google Drive program is on the PC, drops can also go straight into it.
 | `app/web.ps1` | The web server. Only this PC, and only the page it opened, can use it |
 | `app/backup.ps1` | The backup job and the line of what comes next |
 | `app/answers.ps1` | Everything the page can ask |
+| `app/engine/` | The backup engine: looks, copies and checks |
 | `app/page/` | The page itself |
 
-`app/data` (your choices) and `For Google Drive` are private and stay out of Git.
+`PC backups`, `app/data` (your choices) and `For Google Drive` are private and stay out of Git.
