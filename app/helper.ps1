@@ -1,6 +1,6 @@
 # USB Kit V2: the helper behind the page in your browser. "Open USB Kit.bat" starts it.
-# The page shows and asks. This file decides, and the backup engine of the kit (KIT\launcher\pcbackup-*.ps1) looks, copies and checks.
-# Both versions of the kit make the same kind of backup, so each can go on with one of the other.
+# The page shows and asks. This file decides, and the backup engine (engine\pcbackup-*.ps1) looks, copies and checks.
+# It works on its own. When the full USB Kit (a KIT folder) is next to this folder, backups are shared with it and its tab is shown.
 # Keep this file plain ASCII: PowerShell 5.1 misreads other characters without a BOM.
 param([int]$Port = 47810, [switch]$NoBrowser, [string]$TestPlaces)      # -TestPlaces: a JSON file with made-up folders, for tests
 $ErrorActionPreference = 'Stop'
@@ -9,7 +9,8 @@ function Show-Problem($text) { Add-Type -AssemblyName System.Windows.Forms; [voi
 if ($ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') { Write-Host 'This PC restricts PowerShell scripts, so the kit cannot run here.'; Start-Sleep 20; exit 1 }
 
 # ---------------------------------------------------------------- what the kit's files need
-$V2 = Split-Path -Parent $PSScriptRoot; $Top = Split-Path -Parent $V2; $Kit = Join-Path $Top 'KIT'; $Data = Join-Path $PSScriptRoot 'data'; $Tmp = Join-Path $Data 'tmp'
+$V2 = Split-Path -Parent $PSScriptRoot; $up = Split-Path -Parent $V2; $HasKit = [bool]($up -and (Test-Path -LiteralPath (Join-Path $up 'KIT\launcher\pcbackup.ps1')))      # at the top of a drive there is no folder above
+$Top = if ($HasKit) { $up } else { $V2 }; $Kit = Join-Path $Top 'KIT'; $Engine = Join-Path $PSScriptRoot 'engine'; $Data = Join-Path $PSScriptRoot 'data'; $Tmp = Join-Path $Data 'tmp'
 $Drive = Split-Path -Qualifier $V2; $Utf8 = New-Object Text.UTF8Encoding $false; $E = [string][char]27; $C = @{}; $Set = @{ animations = $true }
 function Read-Json($file) {
     if (-not (Test-Path -LiteralPath $file)) { return }
@@ -23,7 +24,7 @@ function Write-Json($file, $what) {
 function Format-Size($n) { if ($n -ge 1GB) { "$([Math]::Round($n / 1GB, 1)) GB" } elseif ($n -ge 1MB) { "$([Math]::Round($n / 1MB)) MB" } else { "$([Math]::Ceiling($n / 1KB)) KB" } }
 function Get-Cut($text, $n) { $text = "$text" -replace '[\x00-\x1f\x7f-\x9f]', ' '; if ($text.Length -gt $n) { $text.Substring(0, $n - 3) + '...' } else { $text } }
 function Get-TaskName($text) {
-    # Must stay the same as in KIT\launcher\tasks.ps1: the names of folders in a backup are made with it.
+    # Must stay the same as in the full USB Kit: the names of folders in a backup are made with it.
     $s = ("$text" -replace '[\x00-\x1f\x7f-\x9f<>:"/\\|?*]', ' ' -replace '\s+', ' ').Trim(' ', '.'); if ($s.Length -gt 40) { $s = $s.Substring(0, 40).TrimEnd(' ', '.') }; if ($s) { $s } else { 'task' }
 }
 
@@ -35,8 +36,8 @@ if (-not $mine) {      # it is open already: only show the page again
     $r = @(Read-Json $RunFile)[0]; if ($r.url -match '^http://localhost:\d+/#[0-9a-f]+$') { Start-Process $r.url } else { Show-Problem 'The kit is starting already. Try again in a few seconds.' }; exit
 }
 try {
-    if (-not (Test-Path -LiteralPath (Join-Path $Kit 'launcher\pcbackup.ps1'))) { throw "The KIT folder is missing. It must be next to the folder $(Split-Path -Leaf $V2)." }
-    . (Join-Path $Kit 'launcher\pcbackup.ps1'); . (Join-Path $PSScriptRoot 'web.ps1'); . (Join-Path $PSScriptRoot 'backup.ps1'); . (Join-Path $PSScriptRoot 'answers.ps1')
+    if (-not (Test-Path -LiteralPath (Join-Path $Engine 'pcbackup.ps1'))) { throw 'The folder app\engine is missing. Copy the whole kit to the drive again.' }
+    . (Join-Path $Engine 'pcbackup.ps1'); . (Join-Path $PSScriptRoot 'web.ps1'); . (Join-Path $PSScriptRoot 'backup.ps1'); . (Join-Path $PSScriptRoot 'answers.ps1')
     Start-PcEngine
     if ($TestPlaces) { $j = [IO.File]::ReadAllText($TestPlaces) | ConvertFrom-Json; $script:PcbPlaces = [ordered]@{}; foreach ($p in $j.PSObject.Properties) { $script:PcbPlaces[$p.Name] = "$($p.Value)" } }
     $web = New-Object KitWeb (Join-Path $PSScriptRoot 'page'), $Port; Update-DropDir

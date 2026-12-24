@@ -51,7 +51,7 @@ function Get-Rows {
 function Get-Page {
     if (-not $job) { $st.free = [KitPc]::Free($st.base) }; Get-Rows; $free = if ($job) { [KitPc]::Free($st.base) } else { $st.free }
     $last = $null; if ($st.old) { $last = @{ when = Format-PcbWhen $st.old.info.changed; ago = Get-PcbAge $st.old.info.changed; state = "$($st.old.info.state)" } }      # a real nothing, so the page gets null
-    @{ pc = $env:COMPUTERNAME; choice = $st.cfg.choice; choices = @($PcbChoices | ForEach-Object { @{ id = $_.id; name = $_.name; info = $_.info } }); groups = @($PcbGroups.Keys | ForEach-Object { @{ id = $_; name = $PcbGroups[$_]; info = $PcbGroupInfo[$_] } }); rows = $rowsOut; sum = $sumOut
+    @{ kit = $HasKit; pc = $env:COMPUTERNAME; choice = $st.cfg.choice; choices = @($PcbChoices | ForEach-Object { @{ id = $_.id; name = $_.name; info = $_.info } }); groups = @($PcbGroups.Keys | ForEach-Object { @{ id = $_; name = $PcbGroups[$_]; info = $PcbGroupInfo[$_] } }); rows = $rowsOut; sum = $sumOut
         to = @{ dir = $st.base; root = [KitPc]::Volume($st.base); free = $free; total = $st.total; windows = $st.reset; fat = $st.fat; spare = $PcbSpare; here = $free -ge 0; measured = [bool]$measured[$st.base]; label = "$(try { (New-Object IO.DriveInfo ([KitPc]::Volume($st.base))).VolumeLabel } catch { })" }
         last = $last; job = Get-JobState; queue = @($queue | ForEach-Object { @{ ids = @($_.ids); names = @($_.names) } }); result = $result }
 }

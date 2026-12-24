@@ -176,7 +176,7 @@ async function loadPast() {
     const s = el('section', 'past'), h = el('div', 'headrow'), t = el('div'), k = el('div', 'links'); t.append(el('h2', '', b.when + ', ' + b.who), el('p', 'state ' + b.kind, b.state), el('p', 'soft small', [b.files, b.size, b.drive].filter(Boolean).join(', ')));
     const o = el('button', 'link', 'Open folder'); o.onclick = () => tell('openbackup', { dir: b.dir }); k.append(o); if (b.summary) { const y = el('button', 'link', 'Read summary'); y.onclick = () => tell('openbackup', { dir: b.dir, summary: true }); k.append(y); } h.append(t, k);
     const u = el('ul'); u.append(...b.parts.map(p => { const l = el('li'); l.append(el('span', '', p.name), el('span', '', p.text)); return l; })); s.append(h, u); return s; });
-  $('#backups').replaceChildren(el('p', 'soft', out.length ? 'To put files back, open the full kit menu, press 6 and then R. You can also copy them from the folder by hand.' : 'None yet on the drives that are connected. Your first one appears here.'), ...out);
+  $('#backups').replaceChildren(el('p', 'soft', out.length ? 'To put files back, press "Open folder", open "files" and copy what you need.' + (S && S.kit ? ' Or open the full kit menu, press 6 and then R.' : '') : 'None yet on the drives that are connected. Your first one appears here.'), ...out);
   if (tab === 'past' && j.backups.some(b => !b.parts.length)) setTimeout(() => { if (tab === 'past' && !over) loadPast(); }, 1500);
 }
 async function loadKit() {
@@ -197,7 +197,7 @@ $('#finish').onclick = async () => {
 };
 async function beat() {
   if (over) return; let wait = 1500;
-  try { const j = await ask('state'); if (misses > 2) note(''); misses = 0; show(j); wait = j.job || j.queue.length ? 600 : j.sum.wait ? 500 : 2500; }
+  try { const j = await ask('state'); $('nav [data-tab=kit]').hidden = !j.kit; if (misses > 2) note(''); misses = 0; show(j); wait = j.job || j.queue.length ? 600 : j.sum.wait ? 500 : 2500; }
   catch (e) { if (e.old) { bye('Open the kit again', 'This page belongs to an earlier start. Double-click "Open USB Kit" on your drive.'); return; } if (++misses > 2) note('The helper does not answer. If it was closed, double-click "Open USB Kit" on your drive.', true); }
   setTimeout(beat, wait);
 }
