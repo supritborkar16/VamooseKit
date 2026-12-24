@@ -1,11 +1,11 @@
-# USB Kit V2: the helper behind the page in your browser. "Open USB Kit.bat" starts it.
+# VamooseKit: the helper behind the page in your browser. "Open VamooseKit.bat" starts it.
 # The page shows and asks. This file decides, and the backup engine (engine\pcbackup-*.ps1) looks, copies and checks.
 # It works on its own. When the full USB Kit (a KIT folder) is next to this folder, backups are shared with it and its tab is shown.
 # Keep this file plain ASCII: PowerShell 5.1 misreads other characters without a BOM.
 param([int]$Port = 47810, [switch]$NoBrowser, [string]$TestPlaces)      # -TestPlaces: a JSON file with made-up folders, for tests
 $ErrorActionPreference = 'Stop'
 
-function Show-Problem($text) { Add-Type -AssemblyName System.Windows.Forms; [void][Windows.Forms.MessageBox]::Show($text, 'USB Kit') }
+function Show-Problem($text) { Add-Type -AssemblyName System.Windows.Forms; [void][Windows.Forms.MessageBox]::Show($text, 'VamooseKit') }
 if ($ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') { Write-Host 'This PC restricts PowerShell scripts, so the kit cannot run here.'; Start-Sleep 20; exit 1 }
 
 # ---------------------------------------------------------------- what the kit's files need
@@ -42,8 +42,8 @@ try {
     if ($TestPlaces) { $j = [IO.File]::ReadAllText($TestPlaces) | ConvertFrom-Json; $script:PcbPlaces = [ordered]@{}; foreach ($p in $j.PSObject.Properties) { $script:PcbPlaces[$p.Name] = "$($p.Value)" } }
     $web = New-Object KitWeb (Join-Path $PSScriptRoot 'page'), $Port; Update-DropDir
     $url = "http://localhost:$($web.Port)/#$($web.Token)"; Write-Json $RunFile @{ url = $url }
-    $Host.UI.RawUI.WindowTitle = 'USB Kit helper - keep this open'
-    Write-Host "`n  USB Kit is open in your browser.`n`n  Keep this window: it does the copying.`n  To stop, press Finish on the page.`n"
+    $Host.UI.RawUI.WindowTitle = 'VamooseKit helper - keep this open'
+    Write-Host "`n  VamooseKit is open in your browser.`n`n  Keep this window: it does the copying.`n  To stop, press Finish on the page.`n"
     if (-not $NoBrowser) { Start-Process $url }
     Start-PcbNotes; $st = @{ cfg = Get-PcbChoice; all = @(); rows = @() }; Read-PcbState $st -Fresh; Start-Speed
     $quit = $false; $idle = 0

@@ -15,7 +15,7 @@ button, input { font: inherit; color: inherit; } button { cursor: pointer; backg
 .go:hover:not(:disabled) { filter: brightness(.9); } .go:disabled { background: var(--bar); color: var(--soft); cursor: default; }
 
 .top { display: flex; align-items: center; gap: 32px; padding: 14px 40px; border-bottom: 1.5px solid var(--ink); position: sticky; top: 0; background: var(--back); z-index: 5; }
-.brand { font: 700 21px/1 var(--num); color: var(--ink); text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 9px; font: 700 21px/1 var(--num); color: var(--ink); text-decoration: none; } .brand path { fill: var(--main); }
 nav { display: flex; gap: 26px; flex: 1; } nav button { padding: 6px 0; color: var(--soft); border-bottom: 3px solid transparent; } nav button:hover { color: var(--ink); } nav button.on { color: var(--ink); font-weight: 600; border-color: var(--main); }
 #note { background: var(--ink); color: var(--back); padding: 11px 40px; position: sticky; top: 63px; z-index: 4; }
 .page { max-width: 1320px; margin: 0 auto; padding: 36px 40px 80px; }

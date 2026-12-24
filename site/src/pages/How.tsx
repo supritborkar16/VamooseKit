@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { size, seconds, time } from '../hooks';
 import { src } from '../links';
+import { Term } from '../parts/Term';
 import { Tree } from '../parts/Tree';
 import choose from '../../../docs/choose.png';
 import done from '../../../docs/done.png';
@@ -9,13 +10,13 @@ import done from '../../../docs/done.png';
 const first = [
   ['Download', 'On GitHub, press the green Code button and choose Download ZIP. Right-click the ZIP and choose Extract All.'],
   ['Copy it to the stick', 'Drag the extracted folder to your USB drive. The kit itself is under 1 MB.'],
-  ['Double-click Open USB Kit', 'A small helper window opens and stays open: it does the copying. The page appears in your browser.'],
+  ['Double-click Open VamooseKit', 'A small helper window opens and stays open: it does the copying. The page appears in your browser.'],
   ['Check the drive', 'Under Saving to it should name your USB drive, not C:. If not, press Change.'],
   ['Press Start backup', 'Leave the stick in. When it is done, read the result, press Finish and eject the drive.']
 ];
 const later = [
   ['Plug in the stick', 'Your kit and your last backup are both on it.'],
-  ['Double-click Open USB Kit', 'It remembers your choices and finds the last backup of this PC.'],
+  ['Double-click Open VamooseKit', 'It remembers your choices and finds the last backup of this PC.'],
   ['Press Start backup', 'Files that are already there are skipped. Only new and changed ones are copied, so it is much faster.']
 ];
 
@@ -132,7 +133,7 @@ export default function How() {
         <div className="wrap phases">
           <h2>What it does while you wait</h2>
           <ol>
-            <li><b>Looks</b><p>It goes through your folders and counts files and sizes. It opens small files where needed, to spot private keys.</p></li>
+            <li><b>Looks</b><p>It goes through your folders and counts files and sizes. It opens small files where needed, to spot <Term of="key">private keys</Term>.</p></li>
             <li><b>Plans</b><p>It measures how fast the drive is, works out the time, and makes sure everything fits before the first copy.</p></li>
             <li><b>Copies and checks</b><p>Each file is copied, read back from the drive and compared with the original.</p></li>
             <li><b>Reports</b><p>It says what is safe, what could not be copied and why, and what you did not choose.</p></li>
@@ -153,8 +154,8 @@ export default function How() {
           <tbody>
             <tr><td>Known places of passwords, sign-ins and private keys</td><td>A backup has no password, so these should not be in it.</td></tr>
             <tr><td>Windows and installed programs</td><td>They cannot be copied that way. You get a list of your apps instead.</td></tr>
-            <tr><td>Caches, <code>node_modules</code> and the like</td><td>They can be made or downloaded again.</td></tr>
-            <tr><td>OneDrive files that are only online</td><td>They are not on your PC. Choose “Always keep on this device” first, then they are saved.</td></tr>
+            <tr><td><Term of="cache">Caches</Term>, <Term of="modules"><code>node_modules</code></Term> and the like</td><td>They can be made or downloaded again.</td></tr>
+            <tr><td><Term of="onedrive">OneDrive</Term> files that are only online</td><td>They are not on your PC. Choose “Always keep on this device” first, then they are saved.</td></tr>
           </tbody>
         </table>
         <p className="callout">It cannot recognise everything. A document in which you typed a password yourself is copied like any other file.</p>
