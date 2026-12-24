@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "shadcn": { "command": "cmd", "args": ["/c", "npx", "-y", "shadcn@4.24.1", "mcp"], "env": {} },
+    "awwwards": { "command": "cmd", "args": ["/c", "npx", "-y", "awwwards-mcp@1.25.0"], "env": {} }
+  }
+}

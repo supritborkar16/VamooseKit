@@ -2,3 +2,9 @@
 *.bat text eol=crlf
 *.png binary
 *.gif binary
+*.jpg binary
+*.woff2 binary
+# The website is not part of the kit, so it is not in the ZIP people download
+/site export-ignore
+/.github export-ignore
+/.mcp.json export-ignore
