@@ -8,3 +8,9 @@ System Volume Information/
 $RECYCLE.BIN/
 Thumbs.db
 desktop.ini
+
+# Design tools for working on the website, and what it builds
+/.claude/
+.taste-skill/
+node_modules/
+/site/dist/
