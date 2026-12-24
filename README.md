@@ -5,6 +5,8 @@
   Nothing to install. No internet needed. No account.
 </p>
 
+<p align="center"><a href="https://supritborkar16.github.io/VamooseKit/"><b>Visit the website</b></a>: try the demos and see how it works inside</p>
+
 <p align="center">
   <a href="#install-it">Install</a> ·
   <a href="#what-you-need">What you need</a> ·
@@ -159,6 +161,7 @@ winget import -i winget.json --ignore-unavailable --ignore-versions
 | `app/backup.ps1` | The backup job and the queue |
 | `app/engine/` | Looks, copies and checks |
 | `app/page/` | The page you see |
+| `site/` | The website. It is not in the ZIP |
 
 The kit makes `PC backups`, `For Google Drive` and `app/data` when you use it. They are private, and Git ignores them.
 
