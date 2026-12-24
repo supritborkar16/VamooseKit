@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USB Kit</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" data-tab="backup">USB Kit</a>
+  <nav aria-label="Pages">
+    <button data-tab="backup" class="on">Backup</button>
+    <button data-tab="drive">Google Drive</button>
+    <button data-tab="past">My backups</button>
+    <button data-tab="kit">The kit</button>
+  </nav>
+  <button class="link" id="guide">How it works</button>
+  <button class="line" id="finish">Finish</button>
+</header>
+<p id="note" role="status" hidden></p>
+
+<main id="backup" class="page two">
+  <section id="safe" hidden>
+    <h1 id="safehead"></h1>
+    <p class="under" id="safesay"></p>
+    <div class="group" id="savedbox"><div class="ghead"><h2 id="savedhead"></h2></div><ul class="list ticks" id="saved"></ul></div>
+    <div class="group" id="missbox"><div class="ghead"><h2>Not in this backup</h2></div><ul class="list" id="missing"></ul></div>
+    <div class="group" id="leftbox"><div class="ghead"><h2>You did not choose these</h2></div><ul class="list" id="leftout"></ul></div>
+    <div class="after"><button class="line" id="more">Back to the list</button><button class="link" id="openlast">Open the backup folder</button><button class="link" id="readlast">Read the summary</button></div>
+  </section>
+  <section class="pick" id="pick">
+    <h1 id="ask">What should be saved?</h1>
+    <div class="choices" id="choices" role="group" aria-label="Quick choices"></div>
+    <p class="soft" id="choiceinfo"></p>
+    <div class="find">
+      <input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="Find any file or folder on this PC to add it" aria-label="Find a file or folder to add">
+      <div id="hits" hidden></div>
+    </div>
+    <div id="groups"></div>
+  </section>
+  <aside class="cost" id="cost" aria-label="What this backup costs">
+    <div class="where"><div><span class="soft">Saving to</span><strong id="toname"></strong></div><button class="link" id="change">Change</button></div>
+    <div id="plan">
+      <p class="big"><span id="time">...</span></p>
+      <p class="under" id="amount"></p>
+    </div>
+    <div id="going" hidden>
+      <p class="big"><span id="percent">0%</span></p>
+      <p class="under" id="left"></p>
+      <div class="bar tall"><i id="gobar" class="main"></i></div>
+      <p class="now" id="nowfile"></p>
+      <ul id="queue"></ul>
+    </div>
+    <div id="done" hidden>
+      <p class="big" id="donehead"></p>
+      <p class="under" id="donesay"></p>
+    </div>
+    <div class="meter">
+      <h2>Your drive afterwards</h2>
+      <div class="bar" id="drivebar"><i class="used"></i><i class="main"></i></div>
+      <dl><div><dt><b class="key used"></b>Used now</dt><dd id="d-used"></dd></div><div><dt><b class="key main"></b>This backup</dt><dd id="d-add"></dd></div><div><dt><b class="key free"></b>Left free</dt><dd id="d-free"></dd></div></dl>
+    </div>
+    <div class="meter">
+      <h2>Your files on this PC</h2>
+      <div class="bar"><i class="dark" id="pcbar"></i></div>
+      <p id="pcsay"></p>
+    </div>
+    <div id="warn"></div>
+    <button class="go" id="go" disabled>Start backup</button>
+    <button class="line wide" id="stop" hidden>Stop</button>
+    <p class="soft small" id="foot"></p>
+  </aside>
+</main>
+
+<main id="drive" class="page" hidden>
+  <h1>Take files to Google Drive</h1>
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose files to add">
+    <strong>Drop files or folders here</strong><span id="dropto"></span>
+    <input type="file" id="files" multiple hidden>
+  </div>
+  <ul id="ups"></ul>
+  <div class="split">
+    <section>
+      <div class="headrow"><h2 id="waithead">Waiting on your stick</h2><button class="link" id="opendrop">Open folder</button></div>
+      <ul class="list" id="waiting"></ul>
+    </section>
+    <section>
+      <h2>Put them in your Drive</h2>
+      <p>This opens your Drive folder in a new tab and the files in a window next to it. Drag them across.</p>
+      <button class="go" id="takeout">Open my Drive folder</button>
+      <label for="link">Link to your Drive folder</label>
+      <div class="inline"><input id="link" type="url" placeholder="https://drive.google.com/drive/folders/..." spellcheck="false"><button class="line" id="savelink">Save</button></div>
+      <p class="soft small">Without a link, Drive opens at its first page. You sign in to Google in the browser, never here.</p>
+      <div id="appbox" hidden><label class="check"><input type="checkbox" id="direct"> <span>Send drops straight to Google Drive</span></label><p class="soft small" id="appsay"></p></div>
+    </section>
+  </div>
+</main>
+
+<main id="past" class="page" hidden><h1>My backups</h1><div id="backups"></div></main>
+
+<main id="kit" class="page" hidden>
+  <h1>The rest of your kit</h1>
+  <ul class="list apps" id="apps"></ul>
+  <div class="split"><section><h2 id="mhead">Missions</h2><ul class="list" id="missions"></ul></section><section><h2 id="ihead">Ideas</h2><ul class="list" id="ideas"></ul></section></div>
+</main>
+
+<main id="bye" class="page" hidden><h1></h1><p></p></main>
+
+<dialog id="box"><h2></h2><div class="body"></div><div class="keys"><button class="line" value="no"></button><button class="go" value="yes"></button></div></dialog>
+<script src="app.js"></script>
+</body>
+</html>
