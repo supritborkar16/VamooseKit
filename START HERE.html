@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start here: USB Kit</title>
+<style>
+:root { color-scheme: light; --back: #faf8f3; --card: #fff; --ink: #16130f; --mid: #3f382f; --soft: #6b6257; --line: #d8d0c3; --bar: #efe8db; --main: #c1121f; --onmain: #fff; --good: #1f7a3d; --net: #a34700; --num: Bahnschrift, "Segoe UI Variable Display", "Segoe UI", sans-serif; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --back: #171411; --card: #211d19; --ink: #f6f1e7; --mid: #d6cdbf; --soft: #a99f90; --line: #3d362e; --bar: #2d2721; --main: #e5484d; --onmain: #170304; --good: #6fcf8e; --net: #f0a060; } }
+* { box-sizing: border-box; } [hidden] { display: none !important; }
+body { margin: 0; background: var(--back); color: var(--ink); font: 17px/1.55 "Segoe UI Variable Text", "Segoe UI", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 52px 28px 90px; }
+h1, h2, h3, p, ol, ul { margin: 0; padding: 0; } ol, ul { list-style: none; }
+h1 { font: 600 46px/1.1 var(--num); text-wrap: balance; } h2 { font: 600 30px/1.2 var(--num); margin-top: 72px; scroll-margin-top: 20px; } h3 { font: 600 22px/1.3 var(--num); }
+.lead { font-size: 19px; color: var(--mid); margin-top: 14px; max-width: 62ch; } h2 + p { color: var(--mid); margin-top: 8px; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 3px; border-radius: 4px; }
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 30px; }
+.ways a { border: 1.5px solid var(--ink); border-radius: 12px; padding: 18px 22px; text-decoration: none; color: var(--ink); background: var(--card); } .ways a:hover { background: var(--bar); } .ways b { display: block; font: 600 20px/1.3 var(--num); } .ways span { color: var(--soft); font-size: 15px; }
+
+/* the steps, and the line that joins them */
+.steps { margin-top: 30px; }
+.steps > li { position: relative; padding: 0 0 26px 74px; }
+.steps > li::before { content: attr(data-n); position: absolute; left: 0; top: 14px; z-index: 1; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font: 600 21px/1 var(--num); background: var(--back); border: 2px solid var(--soft); color: var(--soft); }
+.steps > li:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 60px; bottom: -14px; width: 4px; background: linear-gradient(var(--main), var(--main)) no-repeat var(--line); background-size: 100% 0; transition: background-size .5s ease; }
+.steps > li.done::after { background-size: 100% 100% !important; }
+.steps > li.now::before { background: var(--main); border-color: var(--main); color: var(--onmain); }
+.steps > li.done::before { content: "\2713"; background: var(--ink); border-color: var(--ink); color: var(--back); }
+.card { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 18px 24px 20px; } .now > .card { border-color: var(--ink); }
+.card p, .card ul { margin-top: 9px; } .card ul li { padding-left: 20px; position: relative; margin-top: 6px; } .card ul li::before { content: ""; position: absolute; left: 3px; top: .68em; width: 7px; height: 7px; border-radius: 50%; background: var(--soft); }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; } .net { font-size: 14px; white-space: nowrap; color: var(--good); } .net.yes { color: var(--net); }
+.press { display: inline-block; font-weight: 600; font-size: .9em; line-height: 1.3; border: 1.5px solid var(--ink); border-radius: 6px; padding: 1px 9px; white-space: nowrap; } .press.red { background: var(--main); border-color: var(--main); color: var(--onmain); }
+.check { color: var(--soft); } .check b { color: var(--good); font-weight: 600; }
+.next { margin-top: 16px; background: none; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 8px; padding: 7px 16px; } .next:hover { background: var(--bar); } .now .next { background: var(--main); color: var(--onmain); border-color: var(--main); font-weight: 600; }
+.again { margin: 0 0 0 74px; background: none; border: 0; padding: 0; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; } th, td { text-align: left; padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; } th { border-bottom: 1.5px solid var(--ink); font-weight: 600; } td:last-child { white-space: nowrap; }
+.no { color: var(--good); } .yes { color: var(--net); }
+.help { margin-top: 18px; } details { border-bottom: 1px solid var(--line); padding: 13px 0; } summary { cursor: pointer; font-weight: 600; } details p { margin-top: 8px; color: var(--mid); }
+@media (max-width: 620px) { h1 { font-size: 34px; } .ways { grid-template-columns: 1fr; } .steps > li { padding-left: 50px; } .steps > li::before { width: 36px; height: 36px; font-size: 17px; } .steps > li:not(:last-child)::after { left: 16px; top: 50px; } .again { margin-left: 50px; } .card { padding: 16px 18px; } .head { flex-direction: column; gap: 0; } td:last-child { white-space: normal; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Start here</h1>
+<p class="lead">This drive keeps a safe copy of your files and can put them back later. It works without internet, without AI and without installing anything.</p>
+<nav class="ways" aria-label="What do you want to do?">
+  <a href="#save"><b>Save my files</b><span>Copy this PC to the drive, 6 steps</span></a>
+  <a href="#back"><b>Get my files back</b><span>After a reset, or on another PC, 5 steps</span></a>
+</nav>
+
+<h2 id="save">Save my files</h2>
+<p>Do one step, press the button under it, and the line takes you to the next.</p>
+<ol class="steps" data-list="save">
+  <li><div class="card"><div class="head"><h3>Open the kit</h3><span class="net">No internet</span></div>
+    <p>Plug in the drive. In the same folder as this page, double-click <span class="press">Open USB Kit</span></p>
+    <p class="check"><b>You should see:</b> a page in your browser called "What should be saved?". A small window also opens at the bottom of the screen. Leave it open, because it does the copying.</p></div></li>
+  <li><div class="card"><div class="head"><h3>Choose the drive</h3><span class="net">No internet</span></div>
+    <p>Look at the panel on the right, under "Saving to". If it is not your USB drive, press <span class="press">Change</span> and choose it.</p>
+    <p class="check"><b>Check:</b> it should not be C. A copy on C is lost together with the PC.</p></div></li>
+  <li><div class="card"><div class="head"><h3>Choose what to save</h3><span class="net">No internet</span></div>
+    <ul><li><b>Not sure?</b> Press <span class="press">Everything</span></li><li><b>Little room on the drive?</b> Press <span class="press">Essentials</span> and then tick your own folders, such as Documents. Essentials alone leaves them out.</li><li><b>One special file or folder?</b> Type its name in the search box and press Add.</li></ul>
+    <p>The panel shows how long it takes and how much room is left on the drive.</p>
+    <p class="check"><b>Check:</b> read any orange text in the list. "Only in the cloud" means a file is in OneDrive and not on this PC, so it cannot be copied yet. See the help at the end of this page.</p></div></li>
+  <li><div class="card"><div class="head"><h3>Start, and wait</h3><span class="net">No internet</span></div>
+    <p>Press <span class="press red">Start backup</span> and leave the drive in. Keep the lid open and the charger connected.</p>
+    <p>Forgot something? Tick it while it copies and press the red button again. It is saved next.</p></div></li>
+  <li><div class="card"><div class="head"><h3>Check what is safe</h3><span class="net">No internet</span></div>
+    <p>When it is done, the page shows three lists:</p>
+    <ul><li><b>Safely copied:</b> these are on the drive. Every copy was compared with the original.</li><li><b>Not in this backup:</b> these could not be copied, with the reason.</li><li><b>You did not choose these:</b> they are only on this PC. Want one after all? Press "Back to the list" and tick it.</li></ul></div></li>
+  <li><div class="card"><div class="head"><h3>Take the drive out</h3><span class="net">No internet</span></div>
+    <p>Press <span class="press">Finish</span> at the top of the page. Then click the USB icon next to the clock and choose Eject.</p>
+    <p>Next time, do the same steps. Only new and changed files are copied, so it is much faster.</p>
+    <p class="check"><b>Keep the drive somewhere safe.</b> There is no password on a backup, so anyone who finds the drive can read it.</p></div></li>
+</ol>
+
+<h2 id="back">Get my files back</h2>
+<p>This part is in the kit's older menu, which works with the keyboard.</p>
+<ol class="steps" data-list="back">
+  <li><div class="card"><div class="head"><h3>Open the full menu</h3><span class="net">No internet</span></div>
+    <p>Plug in the drive. Go one folder up from this page and double-click <span class="press">Start.bat</span></p></div></li>
+  <li><div class="card"><div class="head"><h3>Find your backup</h3><span class="net">No internet</span></div>
+    <p>Press <span class="press">6</span> and then <span class="press">R</span>. Choose your backup with the arrow keys and press <span class="press">Enter</span></p></div></li>
+  <li><div class="card"><div class="head"><h3>Choose what comes back</h3><span class="net">No internet</span></div>
+    <p>Everything is switched on. <span class="press">Enter</span> switches a row off or on. Press <span class="press">S</span> to go on.</p>
+    <p>Nothing is written yet. The kit first compares the backup with this PC.</p></div></li>
+  <li><div class="card"><div class="head"><h3>Put it back</h3><span class="net">No internet</span></div>
+    <ul><li><b>Missing files</b> go back to their own place.</li><li><b>Files that are the same</b> are left alone.</li><li><b>Files that are different</b> are listed. You choose: keep both, skip or replace.</li></ul>
+    <p>Close your apps, then press <span class="press">S</span> to start.</p></div></li>
+  <li><div class="card"><div class="head"><h3>Install your apps again</h3><span class="net yes">Needs internet</span></div>
+    <p>Only after a reset. Go back to the page where you chose what comes back, and press <span class="press">A</span> to see the list of your apps. The kit asks before it downloads anything.</p>
+    <p>Then sign in to your apps again. Passwords and sign-ins are never in a backup.</p></div></li>
+</ol>
+
+<h2>What needs internet?</h2>
+<p>Saving files and getting them back never needs internet or AI. These are the extras that do:</p>
+<table>
+  <thead><tr><th>What</th><th>Internet</th></tr></thead>
+  <tbody>
+    <tr><td>Opening the kit, choosing, copying and checking</td><td class="no">Not needed</td></tr>
+    <tr><td>Searching for files on this PC</td><td class="no">Not needed</td></tr>
+    <tr><td>Getting your files back</td><td class="no">Not needed</td></tr>
+    <tr><td>Dropping files on the Google Drive page, so they wait on the drive</td><td class="no">Not needed</td></tr>
+    <tr><td>Saving the list of your apps. The list of names always works. The extra list, for installing them again, may need internet</td><td class="yes">Sometimes</td></tr>
+    <tr><td>Putting those files in Google Drive</td><td class="yes">Needed</td></tr>
+    <tr><td>Getting OneDrive files onto this PC, so they can be saved</td><td class="yes">Needed</td></tr>
+    <tr><td>Installing your apps again after a reset</td><td class="yes">Needed</td></tr>
+    <tr><td>The AI helper, news and weather in the full menu. You can leave these alone</td><td class="yes">Needed</td></tr>
+  </tbody>
+</table>
+
+<h2>Something is wrong</h2>
+<div class="help">
+  <details><summary>It says "only in the cloud"</summary><p>Those files are in OneDrive and not on this PC. Connect to the internet, open File Explorer, right-click the folder and choose "Always keep on this device". When it has downloaded, start the backup again.</p></details>
+  <details><summary>It does not fit on the drive</summary><p>Press "Keep only what fits", or switch off big rows such as Downloads and Videos. A bigger drive also works.</p></details>
+  <details><summary>I pulled the drive out too early</summary><p>Plug it in and start again. What was saved stays saved, and it goes on from there.</p></details>
+  <details><summary>The page says the helper does not answer</summary><p>The small window was closed. Double-click "Open USB Kit" again.</p></details>
+  <details><summary>Nothing opens when I double-click</summary><p>Some school and work PCs do not allow scripts. Use another PC. To get files back there, open the folder "PC backups", then your backup, then "files", and copy them by hand.</p></details>
+  <details><summary>What is in all these folders?</summary><p>START HERE is this page. Open USB Kit starts the kit. "For Google Drive" holds files you dropped for Drive. "app" is the program itself: leave it alone. One folder up, "PC backups" holds your backups, and "KIT" and "Start.bat" are the full menu.</p></details>
+</div>
+</main>
+<script>
+// Remembers which steps are done, in this browser only. Without scripts the page still reads as a list.
+document.querySelectorAll('.steps').forEach(list => {
+  const items = [...list.children], key = 'usbkit-' + list.dataset.list; let done = 0; try { done = Math.min(items.length, +localStorage[key] || 0); } catch { }
+  const again = document.createElement('button'); again.className = 'again'; again.textContent = 'Start these steps again'; list.after(again);
+  const show = () => { items.forEach((l, i) => { l.classList.toggle('done', i < done); l.classList.toggle('now', i === done); l.querySelector('.next').hidden = i !== done; }); again.hidden = !done; try { localStorage[key] = done; } catch { } };
+  items.forEach((l, i) => { l.dataset.n = i + 1; const b = document.createElement('button'); b.className = 'next'; b.textContent = i < items.length - 1 ? 'Done, go to step ' + (i + 2) : 'All done'; b.onclick = () => { done = i + 1; show(); const n = items[done]; if (n) { n.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); n.querySelector('.next').focus({ preventScroll: true }); } }; l.querySelector('.card').append(b); });
+  again.onclick = () => { done = 0; show(); items[0].scrollIntoView({ block: 'center' }); }; show();
+});
+</script>
+</body>
+</html>

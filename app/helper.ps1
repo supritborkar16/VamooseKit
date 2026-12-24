@@ -1,0 +1,58 @@
+# USB Kit V2: the helper behind the page in your browser. "Open USB Kit.bat" starts it.
+# The page shows and asks. This file decides, and the backup engine of the kit (KIT\launcher\pcbackup-*.ps1) looks, copies and checks.
+# Both versions of the kit make the same kind of backup, so each can go on with one of the other.
+# Keep this file plain ASCII: PowerShell 5.1 misreads other characters without a BOM.
+param([int]$Port = 47810, [switch]$NoBrowser, [string]$TestPlaces)      # -TestPlaces: a JSON file with made-up folders, for tests
+$ErrorActionPreference = 'Stop'
+
+function Show-Problem($text) { Add-Type -AssemblyName System.Windows.Forms; [void][Windows.Forms.MessageBox]::Show($text, 'USB Kit') }
+if ($ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') { Write-Host 'This PC restricts PowerShell scripts, so the kit cannot run here.'; Start-Sleep 20; exit 1 }
+
+# ---------------------------------------------------------------- what the kit's files need
+$V2 = Split-Path -Parent $PSScriptRoot; $Top = Split-Path -Parent $V2; $Kit = Join-Path $Top 'KIT'; $Data = Join-Path $PSScriptRoot 'data'; $Tmp = Join-Path $Data 'tmp'
+$Drive = Split-Path -Qualifier $V2; $Utf8 = New-Object Text.UTF8Encoding $false; $E = [string][char]27; $C = @{}; $Set = @{ animations = $true }
+function Read-Json($file) {
+    if (-not (Test-Path -LiteralPath $file)) { return }
+    try { ([IO.File]::ReadAllText($file) | ConvertFrom-Json) | ForEach-Object { $_ } | Where-Object { $null -ne $_ } } catch { Copy-Item -LiteralPath $file "$file.damaged-$([DateTime]::Now.ToString('yyyyMMddHHmmss'))" }
+}
+function Write-Json($file, $what) {
+    # Written beside the old file first, so pulling the stick out cannot leave half a file.
+    [void][IO.Directory]::CreateDirectory((Split-Path $file)); [IO.File]::WriteAllText("$file.new", ($what | ConvertTo-Json -Depth 6), $Utf8)
+    if ([IO.File]::Exists($file)) { [IO.File]::Replace("$file.new", $file, [NullString]::Value) } else { [IO.File]::Move("$file.new", $file) }
+}
+function Format-Size($n) { if ($n -ge 1GB) { "$([Math]::Round($n / 1GB, 1)) GB" } elseif ($n -ge 1MB) { "$([Math]::Round($n / 1MB)) MB" } else { "$([Math]::Ceiling($n / 1KB)) KB" } }
+function Get-Cut($text, $n) { $text = "$text" -replace '[\x00-\x1f\x7f-\x9f]', ' '; if ($text.Length -gt $n) { $text.Substring(0, $n - 3) + '...' } else { $text } }
+function Get-TaskName($text) {
+    # Must stay the same as in KIT\launcher\tasks.ps1: the names of folders in a backup are made with it.
+    $s = ("$text" -replace '[\x00-\x1f\x7f-\x9f<>:"/\\|?*]', ' ' -replace '\s+', ' ').Trim(' ', '.'); if ($s.Length -gt 40) { $s = $s.Substring(0, 40).TrimEnd(' ', '.') }; if ($s) { $s } else { 'task' }
+}
+
+# ---------------------------------------------------------------- one helper at a time
+$RunFile = Join-Path $Data 'running.json'
+$lock = New-Object Threading.Mutex $false, "Local\UsbKitV2-$((Get-TaskName $V2) -replace ' ', '-')"
+try { $mine = $lock.WaitOne(0) } catch [Threading.AbandonedMutexException] { $mine = $true }
+if (-not $mine) {      # it is open already: only show the page again
+    $r = @(Read-Json $RunFile)[0]; if ($r.url -match '^http://localhost:\d+/#[0-9a-f]+$') { Start-Process $r.url } else { Show-Problem 'The kit is starting already. Try again in a few seconds.' }; exit
+}
+try {
+    if (-not (Test-Path -LiteralPath (Join-Path $Kit 'launcher\pcbackup.ps1'))) { throw "The KIT folder is missing. It must be next to the folder $(Split-Path -Leaf $V2)." }
+    . (Join-Path $Kit 'launcher\pcbackup.ps1'); . (Join-Path $PSScriptRoot 'web.ps1'); . (Join-Path $PSScriptRoot 'backup.ps1'); . (Join-Path $PSScriptRoot 'answers.ps1')
+    Start-PcEngine
+    if ($TestPlaces) { $j = [IO.File]::ReadAllText($TestPlaces) | ConvertFrom-Json; $script:PcbPlaces = [ordered]@{}; foreach ($p in $j.PSObject.Properties) { $script:PcbPlaces[$p.Name] = "$($p.Value)" } }
+    $web = New-Object KitWeb (Join-Path $PSScriptRoot 'page'), $Port; Update-DropDir
+    $url = "http://localhost:$($web.Port)/#$($web.Token)"; Write-Json $RunFile @{ url = $url }
+    $Host.UI.RawUI.WindowTitle = 'USB Kit helper - keep this open'
+    Write-Host "`n  USB Kit is open in your browser.`n`n  Keep this window: it does the copying.`n  To stop, press Finish on the page.`n"
+    if (-not $NoBrowser) { Start-Process $url }
+    Start-PcbNotes; $st = @{ cfg = Get-PcbChoice; all = @(); rows = @() }; Read-PcbState $st -Fresh; Start-Speed
+    $quit = $false; $idle = 0
+    while (-not $quit) {
+        if (Invoke-Asks 150) { $idle = 0 } elseif (-not $job -and -not $web.Uploads) { $idle++ }
+        try { Step-Job } catch { Stop-JobWith "$($_.Exception.Message)" }
+        if ($idle -gt 12000) { break }      # half an hour without a page
+    }
+} catch { Show-Problem "The kit could not start or had to stop.`n`n$($_.Exception.Message)" }
+finally {
+    if ($job.run) { $job.run.Stop = $true; while (-not $job.run.Finished) { Start-Sleep -Milliseconds 50 } }
+    if ($web) { $web.Quit() }; Remove-Item -LiteralPath $RunFile -ErrorAction SilentlyContinue; $lock.ReleaseMutex()
+}
