@@ -4,9 +4,9 @@ import { GitHubIcon } from '../shell';
 
 const steps: { name: string; text: string; see: string }[] = [
   { name: 'Download the kit', text: 'Press Download the ZIP above. Or on GitHub, press the green Code button and choose Download ZIP.', see: 'A ZIP file in your Downloads folder.' },
-  { name: 'Extract it', text: 'Right-click the ZIP and choose Extract All.', see: 'A normal folder with Open USB Kit in it.' },
-  { name: 'Copy the folder to your USB stick', text: 'Any USB stick or external drive with room for your files. The kit is under 1 MB.', see: 'The folder on the stick, with app, START HERE and Open USB Kit inside.' },
-  { name: 'Double-click Open USB Kit', text: 'If Windows shows a warning, that is because the file came from the internet. Choose More info, then Run anyway.', see: 'A page in your browser, and a small helper window. Leave that window open.' },
+  { name: 'Extract it', text: 'Right-click the ZIP and choose Extract All.', see: 'A normal folder with Open VamooseKit in it.' },
+  { name: 'Copy the folder to your USB stick', text: 'Any USB stick or external drive with room for your files. The kit is under 1 MB.', see: 'The folder on the stick, with app, START HERE and Open VamooseKit inside.' },
+  { name: 'Double-click Open VamooseKit', text: 'If Windows shows a warning, that is because the file came from the internet. Choose More info, then Run anyway.', see: 'A page in your browser, and a small helper window. Leave that window open.' },
   { name: 'Check where it saves', text: 'Look under Saving to. If it says C:, press Change and choose your stick. A copy on C: is lost together with the PC.', see: 'The name of your stick.' },
   { name: 'Press Everything, then Start backup', text: 'Little room? Press Essentials and tick your own folders, such as Documents. Keep the lid open and the charger connected.', see: 'A bar that fills, and the name of the file it is copying.' },
   { name: 'Read the result and eject', text: 'Open a few files from the stick to be sure. Press Finish, then eject the drive.', see: 'A list called Safely copied.' }
@@ -40,7 +40,7 @@ const help: [string, string][] = [
   ['It does not fit on the drive', 'Press “Keep only what fits”, or switch off big rows such as Downloads and Videos. A bigger drive also works.'],
   ['One file is bigger than 4 GB', 'A drive with the FAT32 format cannot hold such files. Use exFAT or NTFS. Formatting erases a drive, so do it before you put anything on it.'],
   ['I pulled the stick out too early', 'Plug it in and start again. What was saved stays saved, and it goes on from there.'],
-  ['The page says the helper does not answer', 'The small window was closed. Double-click Open USB Kit again.'],
+  ['The page says the helper does not answer', 'The small window was closed. Double-click Open VamooseKit again.'],
   ['Does it start by itself when I plug the stick in?', 'No. Windows does not let a USB stick start programs on its own, which protects you from bad ones. The double-click is the one thing it needs from you.'],
   ['Does it work on a Mac, on Linux or on a phone?', 'No. Backups are made on Windows 10 or 11, and it was tested on Windows 11. The backup itself is a normal folder that other computers can read.']
 ];

@@ -1,6 +1,6 @@
-# USB Kit V2
+# VamooseKit
 
-The kit as a page in your browser. Double-click `Open USB Kit.bat`. New here? Open `START HERE.html`.
+The kit as a page in your browser. Double-click `Open VamooseKit.bat`. New here? Open `START HERE.html`.
 
 A small helper window opens, minimized. It does the copying, so leave it open. Press **Finish** on the page when you are done.
 It works without internet and without installing anything.
@@ -29,7 +29,7 @@ If the Google Drive program is on the PC, drops can also go straight into it.
 | File | What it does |
 |---|---|
 | `START HERE.html` | The guide, step by step |
-| `Open USB Kit.bat` | Opens the kit |
+| `Open VamooseKit.bat` | Opens the kit |
 | `For Google Drive/` | Files you dropped for Google Drive |
 | `app/helper.ps1` | Starts everything and keeps it going |
 | `app/web.ps1` | The web server. Only this PC, and only the page it opened, can use it |

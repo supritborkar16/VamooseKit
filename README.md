@@ -1,3 +1,9 @@
+<p align="center"><a href="https://supritborkar16.github.io/VamooseKit/"><img src="docs/logo.svg" width="112" alt="VamooseKit logo: a red check mark shaped like a V"></a></p>
+
+<h1 align="center">VamooseKit</h1>
+
+<p align="center">Pack up your Windows PC onto a USB stick. Every copy is checked.</p>
+
 <p align="center"><img src="docs/hero.svg" width="100%" alt="VamooseKit: files travel from a Windows PC to a USB stick, and every copy is checked"></p>
 
 <p align="center">
@@ -5,7 +11,7 @@
   Nothing to install. No internet needed. No account.
 </p>
 
-<p align="center"><a href="https://supritborkar16.github.io/VamooseKit/"><b>Visit the website</b></a>: try the demos and see how it works inside</p>
+<p align="center"><b>The website is now available:</b> <a href="https://supritborkar16.github.io/VamooseKit/"><b>supritborkar16.github.io/VamooseKit</b></a><br>Point at the app to see what each part does, damage a copy to see it caught, and look inside.</p>
 
 <p align="center">
   <a href="#install-it">Install</a> ·
@@ -18,7 +24,7 @@
 
 ## What it does
 
-You run it from a USB drive. A page opens in your browser, you tick what matters, and it copies that to the drive. Inside the app it is called **USB Kit**.
+You run it from a USB drive. A page opens in your browser, you tick what matters, and it copies that to the drive.
 
 <img src="docs/choose.png" width="100%" alt="The main page: quick choices, a list of what can be saved, and a panel with the time, the size and the room left on the drive">
 
@@ -57,11 +63,11 @@ Some school and work PCs block scripts. The kit cannot run there.
 
 ## Install it
 
-<img src="docs/install.svg" width="100%" alt="1. Download the ZIP and extract it. 2. Copy the folder to your USB drive. 3. Double-click Open USB Kit.bat">
+<img src="docs/install.svg" width="100%" alt="1. Download the ZIP and extract it. 2. Copy the folder to your USB drive. 3. Double-click Open VamooseKit.bat">
 
 1. On this page, press the green **Code** button, then **Download ZIP**. Right-click the ZIP and choose **Extract All**.
 2. Copy the extracted folder to your USB drive.
-3. Open that folder on the drive and double-click **`Open USB Kit.bat`**.
+3. Open that folder on the drive and double-click **`Open VamooseKit.bat`**.
 
 If Windows shows a warning, that is because the file came from the internet. Choose **More info**, then **Run anyway**.
 
@@ -97,7 +103,7 @@ The page in your browser only shows and asks. A small helper on your PC does the
 
 ```mermaid
 flowchart LR
-    A["Open USB Kit.bat"] --> B["Helper<br>(PowerShell)"]
+    A["Open VamooseKit.bat"] --> B["Helper<br>(PowerShell)"]
     B <-->|"only on this PC,<br>with a secret key"| C["Page in<br>your browser"]
     B --> D["Backup engine"]
     E[("Your files")] -->|"only read"| D
@@ -153,7 +159,7 @@ winget import -i winget.json --ignore-unavailable --ignore-versions
 
 | File | What it does |
 |---|---|
-| `Open USB Kit.bat` | Starts the kit |
+| `Open VamooseKit.bat` | Starts the kit |
 | `START HERE.html` | The guide with a checklist |
 | `app/helper.ps1` | Starts everything and keeps it going |
 | `app/web.ps1` | The small web server, for this PC only |

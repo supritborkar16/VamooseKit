@@ -1,4 +1,4 @@
-// The page of USB Kit V2. It only shows and asks: app/helper.ps1 does the work on this PC. Nothing here goes to the internet.
+// The page of VamooseKit. It only shows and asks: app/helper.ps1 does the work on this PC. Nothing here goes to the internet.
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 if (/^#[0-9a-f]{48}$/.test(location.hash)) { sessionStorage.kit = location.hash.slice(1); history.replaceState(null, '', '/'); }
@@ -16,7 +16,7 @@ async function ask(path, body) {
   const r = await fetch('/api/' + path, { method: 'POST', headers: { 'X-Kit': sessionStorage.kit || '' }, body: JSON.stringify(body || {}) });
   const j = await r.json(); if (!r.ok) { const e = new Error(j.error); e.said = true; e.old = j.old; throw e; } return j;
 }
-async function tell(path, body) { try { const j = await ask(path, body); if (j.rows) show(j); return j; } catch (e) { note(e.said ? e.message : 'The helper does not answer. Look for the window "USB Kit helper".'); return null; } }
+async function tell(path, body) { try { const j = await ask(path, body); if (j.rows) show(j); return j; } catch (e) { note(e.said ? e.message : 'The helper does not answer. Look for the window "VamooseKit helper".'); return null; } }
 
 // ---------------------------------------------------------------- a question in a box
 function box(title, lines, yes, no = 'Back') {
@@ -105,7 +105,7 @@ function showCost() {
   if (busy) { put(g, add.length ? `Add ${names(add.map(r => r.name))}` : 'Nothing more to add'); g.disabled = !add.length || job && job.stopping; }
   else { put(g, res ? 'Back up again' : S.last ? 'Update backup' : 'Start backup'); g.disabled = nothing || wait || !t.here || short > 0 && !!s.need; }
   put($('#foot'), busy ? 'Keep the drive in and the lid open. You can switch on more in the list and add it.' : (S.last ? `Last backup here: ${S.last.when}${S.last.state === 'done' ? '' : ', not complete'}. Only new and changed files are copied, and a changed file replaces its older copy. ` : '') + 'There is no password on a backup: anyone with this drive can read it.');
-  document.title = busy && job && job.phase === 'copying' ? Math.floor(job.share * 100) + '% USB Kit' : 'USB Kit';
+  document.title = busy && job && job.phase === 'copying' ? Math.floor(job.share * 100) + '% VamooseKit' : 'VamooseKit';
 }
 function show(j) {
   S = j; put($('#ask'), `What should be saved from ${S.pc}?`);
@@ -198,7 +198,7 @@ $('#finish').onclick = async () => {
 async function beat() {
   if (over) return; let wait = 1500;
   try { const j = await ask('state'); $('nav [data-tab=kit]').hidden = !j.kit; if (misses > 2) note(''); misses = 0; show(j); wait = j.job || j.queue.length ? 600 : j.sum.wait ? 500 : 2500; }
-  catch (e) { if (e.old) { bye('Open the kit again', 'This page belongs to an earlier start. Double-click "Open USB Kit" on your drive.'); return; } if (++misses > 2) note('The helper does not answer. If it was closed, double-click "Open USB Kit" on your drive.', true); }
+  catch (e) { if (e.old) { bye('Open the kit again', 'This page belongs to an earlier start. Double-click "Open VamooseKit" on your drive.'); return; } if (++misses > 2) note('The helper does not answer. If it was closed, double-click "Open VamooseKit" on your drive.', true); }
   setTimeout(beat, wait);
 }
 beat();

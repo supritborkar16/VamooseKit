@@ -1,5 +1,5 @@
 @echo off
-rem USB Kit V2: double-click this file. It opens the kit as a page in your browser.
+rem VamooseKit: double-click this file. It opens the kit as a page in your browser.
 setlocal
 set "HELPER=%~dp0app\helper.ps1"
 set "PS=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
@@ -9,4 +9,4 @@ if not exist "%HELPER%" (
   pause
   exit /b 1
 )
-start "USB Kit helper" /min "%PS%" -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%HELPER%"
+start "VamooseKit helper" /min "%PS%" -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%HELPER%"

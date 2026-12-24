@@ -8,6 +8,7 @@ import { PlanLab } from '../parts/PlanLab';
 import { PullOut } from '../parts/PullOut';
 import { Sorter } from '../parts/Sorter';
 import { SystemMap } from '../parts/SystemMap';
+import { Term } from '../parts/Term';
 import { Tree } from '../parts/Tree';
 
 const toc = [['map', 'The parts'], ['start', 'Starting up'], ['door', 'The door'], ['scan', 'Looking'], ['plan', 'Planning'], ['file', 'One file'], ['pull', 'Pulling the plug'], ['folder', 'The result'], ['limits', 'Limits']];
@@ -34,8 +35,8 @@ export default function Architecture() {
         <div><h2>From double-click to page</h2><p>This takes a few seconds. There is no setup program, because everything it needs is already in Windows.</p><p><a className="more" href={src('app/helper.ps1', 33)}>Read helper.ps1</a></p></div>
         <ol className="chain">
           <li><b>One at a time</b><p>The helper takes a lock with the name of its folder. If the kit is open already, it only shows that page again. Two helpers writing one backup would be trouble.</p></li>
-          <li><b>Build the engine</b><p>The engine is C# source text inside a script. Windows compiles it on your PC, so there is no mystery .exe on the stick. You can read every line that runs.</p></li>
-          <li><b>Open a door for one PC</b><p>The web server takes port 47810 on localhost, or the next free one. It makes a secret key from 24 random bytes.</p></li>
+          <li><b>Build the engine</b><p>The engine is <Term of="csharp">C#</Term> source text inside a script. Windows compiles it on your PC, so there is no mystery .exe on the stick. You can read every line that runs.</p></li>
+          <li><b>Open a door for one PC</b><p>The web server takes <Term of="port">port</Term> 47810 on <Term of="localhost">localhost</Term>, or the next free one. It makes a secret key from 24 random bytes.</p></li>
           <li><b>Show the page</b><p>Your browser opens an address that ends in # and the key. The page is just files from the stick.</p></li>
           <li><b>Go round</b><p>From now on the helper answers questions and does the next small piece of work, a few times a second. That is why the page stays quick while it copies.</p></li>
         </ol>
@@ -84,7 +85,7 @@ export default function Architecture() {
       <section className="wrap split" id="limits">
         <div><h2>What this design does not do</h2><p>Every design chooses. These are the prices of this one.</p></div>
         <dl className="needs">
-          <div><dt>It does not encrypt</dt><dd>You can open a backup on any PC without a program or a password. So can anyone who finds the stick.</dd></div>
+          <div><dt>It does not <Term of="encrypt">encrypt</Term></dt><dd>You can open a backup on any PC without a program or a password. So can anyone who finds the stick.</dd></div>
           <div><dt>It keeps no history</dt><dd>One copy of each file, the latest. If a file was already broken when you backed up, the broken one is saved.</dd></div>
           <div><dt>It does not watch the old copies</dt><dd>A copy is compared with the original when it is made. Later runs only look whether it is still there with the right size.</dd></div>
           <div><dt>It is one stick</dt><dd>Sticks fail and get lost. Keep a second copy somewhere else for what you cannot replace. <a className="more" href="./watch.html">See the video on 3-2-1</a></dd></div>
