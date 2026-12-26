@@ -128,7 +128,7 @@ function Save-PcbApps($dir, [scriptblock]$Tick) {
         while (-not $p.WaitForExit(100)) { if ($Tick) { & $Tick }; if ($clock.Elapsed.TotalSeconds -gt 180) { $p.Kill(); throw 'it took too long' } }
         [void]$read.Wait(2000); $n = @(Get-PcbPackages $new).Count; if (-not $n) { throw 'it found nothing' }
         Move-Item -LiteralPath $new -Destination $json -Force; $out.winget = $n
-    } catch { Remove-Item -LiteralPath $new -ErrorAction SilentlyContinue; $out.note = "winget could not make its list ($($_.Exception.Message)), so there is only the plain list." }
+    } catch { if ($p -and -not $p.HasExited) { try { $p.Kill(); [void]$p.WaitForExit(2000) } catch { } }; Remove-Item -LiteralPath $new -ErrorAction SilentlyContinue; $out.note = "winget could not make its list ($($_.Exception.Message)), so there is only the plain list." }
     $out
 }
 

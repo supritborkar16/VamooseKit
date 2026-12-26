@@ -6,14 +6,14 @@ $WebCode = @'
 using System; using System.IO; using System.Net; using System.Text; using System.Threading; using System.Collections.Generic; using System.Collections.Concurrent; using System.Text.RegularExpressions;
 public class KitAsk { public string Path, Body = "", Reply = "{}"; public int Code = 200; public ManualResetEvent Done = new ManualResetEvent(false); }
 public class KitWeb {
-    readonly HttpListener l = new HttpListener(); readonly BlockingCollection<KitAsk> asks = new BlockingCollection<KitAsk>(); readonly object naming = new object();
+    HttpListener l; readonly BlockingCollection<KitAsk> asks = new BlockingCollection<KitAsk>(); readonly object naming = new object();
     public string Token, Root; public volatile string DropDir; public int Port; public int Uploads; volatile bool quit;
     static readonly Dictionary<string, string> Kinds = new Dictionary<string, string> { { ".html", "text/html; charset=utf-8" }, { ".js", "text/javascript; charset=utf-8" }, { ".css", "text/css; charset=utf-8" }, { ".svg", "image/svg+xml" } };
     public KitWeb(string root, int port) {
         Root = root; byte[] b = new byte[24]; using (var r = System.Security.Cryptography.RandomNumberGenerator.Create()) r.GetBytes(b);
         Token = BitConverter.ToString(b).Replace("-", "").ToLowerInvariant(); Exception last = null;
         for (int p = port; p < port + 40; p++) {
-            try { l.Prefixes.Clear(); l.Prefixes.Add("http://localhost:" + p + "/"); l.Start(); Port = p; last = null; break; } catch (HttpListenerException x) { last = x; }
+            try { l = new HttpListener(); l.Prefixes.Add("http://localhost:" + p + "/"); l.Start(); Port = p; last = null; break; } catch (HttpListenerException x) { last = x; }      // a listener that could not start is closed for good, so each port gets a new one
         }
         if (last != null) throw last;
         Thread t = new Thread(Listen) { IsBackground = true }; t.Start();

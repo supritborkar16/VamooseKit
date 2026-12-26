@@ -2,7 +2,7 @@
 
 The kit as a page in your browser. Double-click `Open VamooseKit.bat`. New here? Open `START HERE.html`.
 
-A small helper window opens, minimized. It does the copying, so leave it open. Press **Finish** on the page when you are done.
+A small helper window opens, minimized. It does the copying, so leave it open. Press **Finish** or close the page when you are done: the helper stops a few seconds later, and you can eject the drive.
 It works without internet and without installing anything.
 
 ## Backup

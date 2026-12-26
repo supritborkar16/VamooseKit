@@ -76,7 +76,9 @@ If Windows shows a warning, that is because the file came from the internet. Cho
 1. Under **Saving to**, check that it shows your USB drive and not `C:`. If not, press **Change**.
 2. Press **Everything**, or tick what you want.
 3. Press **Start backup**. Leave the drive in, and leave the small helper window open: it does the copying.
-4. Read the result, press **Finish**, and eject the drive.
+4. Read the result, press **Finish** or close the page, and eject the drive.
+
+Closing the page also stops a backup that is still running, after your browser asks if you are sure. What is saved stays saved. If Windows says the drive is in use, wait a few seconds and eject again.
 
 Next time only new and changed files are copied, so it is much faster. For a guide with a step-by-step checklist, open `START HERE.html`.
 
