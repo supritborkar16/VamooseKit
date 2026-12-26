@@ -9,4 +9,5 @@ if not exist "%HELPER%" (
   pause
   exit /b 1
 )
-start "VamooseKit helper" /min "%PS%" -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%HELPER%"
+rem It runs from the Windows folder: a program that runs from a folder on the stick keeps Windows from ejecting it.
+start "VamooseKit helper" /D "%SystemRoot%" /min "%PS%" -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%HELPER%"

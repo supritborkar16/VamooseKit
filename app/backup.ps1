@@ -45,7 +45,7 @@ function Step-Job {
     }
     switch ($job.phase) {
         'looking' { if (-not @($job.parts | Where-Object { -not ($_.scan.Done -and ($_.scan.Planned -or $_.scan.Error)) }).Count) { Set-JobPlan } }
-        'apps' { try { $job.apps = Save-PcbApps $job.dir { [void](Invoke-Asks 0) } } catch { $job.apps = @{ list = 0; winget = 0; note = "The list could not be made: $($_.Exception.Message)" } }; if ($job.stop) { Complete-Job } else { Start-Copy } }
+        'apps' { try { $job.apps = Save-PcbApps $job.dir { [void](Invoke-Asks 0); if ($job.stop -or (Test-Alone)) { throw 'it was stopped' } } } catch { $job.apps = @{ list = 0; winget = 0; note = "The list could not be made: $($_.Exception.Message)" } }; if ($job.stop) { Complete-Job } else { Start-Copy } }
         'copying' { if ($job.run.Finished) { Complete-Job } }
     }
 }

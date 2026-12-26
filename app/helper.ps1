@@ -8,6 +8,10 @@ $ErrorActionPreference = 'Stop'
 function Show-Problem($text) { Add-Type -AssemblyName System.Windows.Forms; [void][Windows.Forms.MessageBox]::Show($text, 'VamooseKit') }
 if ($ExecutionContext.SessionState.LanguageMode -ne 'FullLanguage') { Write-Host 'This PC restricts PowerShell scripts, so the kit cannot run here.'; Start-Sleep 20; exit 1 }
 
+# Not on the stick: Windows does not eject a drive that is the current folder of a program, and the browser opened below gets the same folder.
+if ($TestPlaces) { $TestPlaces = (Resolve-Path -LiteralPath $TestPlaces).ProviderPath }
+Set-Location -LiteralPath $env:SystemRoot; [Environment]::CurrentDirectory = $env:SystemRoot
+
 # ---------------------------------------------------------------- what the kit's files need
 $V2 = Split-Path -Parent $PSScriptRoot; $up = Split-Path -Parent $V2; $HasKit = [bool]($up -and (Test-Path -LiteralPath (Join-Path $up 'KIT\launcher\pcbackup.ps1')))      # at the top of a drive there is no folder above
 $Top = if ($HasKit) { $up } else { $V2 }; $Kit = Join-Path $Top 'KIT'; $Engine = Join-Path $PSScriptRoot 'engine'; $Data = Join-Path $PSScriptRoot 'data'; $Tmp = Join-Path $Data 'tmp'
@@ -43,14 +47,16 @@ try {
     $web = New-Object KitWeb (Join-Path $PSScriptRoot 'page'), $Port; Update-DropDir
     $url = "http://localhost:$($web.Port)/#$($web.Token)"; Write-Json $RunFile @{ url = $url }
     $Host.UI.RawUI.WindowTitle = 'VamooseKit helper - keep this open'
-    Write-Host "`n  VamooseKit is open in your browser.`n`n  Keep this window: it does the copying.`n  To stop, press Finish on the page.`n"
+    Write-Host "`n  VamooseKit is open in your browser.`n`n  Keep this window: it does the copying.`n  To stop, press Finish or close the page. Then you can eject the drive.`n"
     if (-not $NoBrowser) { Start-Process $url }
     Start-PcbNotes; $st = @{ cfg = Get-PcbChoice; all = @(); rows = @() }; Read-PcbState $st -Fresh; Start-Speed
     $quit = $false; $idle = 0
     while (-not $quit) {
         if (Invoke-Asks 150) { $idle = 0 } elseif (-not $job -and -not $web.Uploads) { $idle++ }
         try { Step-Job } catch { Stop-JobWith "$($_.Exception.Message)" }
-        if ($idle -gt 12000) { break }      # half an hour without a page
+        if (Test-Alone) {      # stop as Finish does, so the drive can be ejected
+            try { [void](Get-Answer 'quit' @{ sure = $true }) } catch { }; break }
+        if ($idle -gt 2000) { break }      # five minutes without a word, such as after a crash of the browser. A page in the background still asks once a minute
     }
 } catch { Show-Problem "The kit could not start or had to stop.`n`n$($_.Exception.Message)" }
 finally {

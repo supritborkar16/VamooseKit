@@ -3,6 +3,7 @@
 # Keep this file plain ASCII: PowerShell 5.1 misreads other characters without a BOM.
 
 $DriveFile = Join-Path $Data 'drive.json'; $DropStick = Join-Path $V2 'For Google Drive'; $rowMark = ''; $rowsOut = @(); $sumOut = @{}
+$pages = @{}; $left = @{}      # the pages that are open now, and those that were closed
 
 # ---------------------------------------------------------------- Google Drive
 function Get-DriveCfg { $j = @(Read-Json $DriveFile)[0]; @{ link = $(if ("$($j.link)" -match '^https://drive\.google\.com/') { "$($j.link)" } else { '' }); to = $(if ($j.to -eq 'app') { 'app' } else { 'stick' }) } }
@@ -61,12 +62,21 @@ function Get-Backups {
             parts = @(if ($ready) { Get-PcbInParts $b $st | ForEach-Object { @{ name = $_.name; files = $_.files; size = $_.size; text = Get-PcbInText $_ } } }) } })
 }
 
+# ---------------------------------------------------------------- is anyone there
+$aloneFor = New-Object Diagnostics.Stopwatch
+function Test-Alone {
+    # True when the last page was closed 4 seconds ago. A page that only loads again is back before that.
+    if ($left.Count -and -not $pages.Count -and -not $web.Uploads) { $aloneFor.Start() } else { $aloneFor.Reset() }
+    $aloneFor.ElapsedMilliseconds -gt 4000
+}
+
 # ---------------------------------------------------------------- one question
 function Get-Answer($path, $q) {
     $cfg = $st.cfg; $ok = @{ ok = $true }
     if (-not $job -and -not $queue.Count -and $path -in 'choice', 'switch', 'fit', 'add', 'remove', 'to') { $script:result = $null }      # a new choice, so the page shows what that costs
     switch ($path) {
-        'state' { return Get-Page }
+        'state' { if ($q.page -and -not $left["$($q.page)"]) { $pages["$($q.page)"] = $true }; return Get-Page }
+        'leave' { if ($q.page) { $left["$($q.page)"] = $true; $pages.Remove("$($q.page)") }; return $ok }      # that page was closed
         'choice' { if ($q.id -in @($PcbChoices | ForEach-Object { $_.id })) { $cfg.choice = $q.id; Write-Json $PcbFile $cfg }; return Get-Page }
         'switch' { Set-PcbTicks $cfg $st.all $st.speed; Use-PcbMine $cfg $st.all; foreach ($p in $st.all) { if ($p.id -in @($q.ids)) { $cfg.on[$p.id] = [bool]$q.on } }; Write-Json $PcbFile $cfg; return Get-Page }
         'fit' {      # leaves on what fits, the small and important rows first

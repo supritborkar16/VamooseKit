@@ -9,6 +9,7 @@ const size = n => n >= 1073741824 ? +(n / 1073741824).toFixed(1) + ' GB' : n >= 
 const many = (n, w = 'file') => n.toLocaleString('en') + ' ' + w + (n === 1 ? '' : 's');
 const time = s => s < 50 ? Math.max(1, Math.ceil(s)) + ' sec' : s < 5400 ? Math.max(1, Math.round(s / 60)) + ' min' : +(s / 3600).toFixed(1) + ' hours';
 const names = a => a.length > 3 ? a.slice(0, 2).join(', ') + ' and ' + (a.length - 2) + ' more' : a.join(', ').replace(/, ([^,]*)$/, ' and $1');
+const page = Math.random().toString(36).slice(2);      // tells this page from another tab, so the helper knows when the last one is closed
 let S = null, tab = 'backup', over = false, misses = 0, noteTimer;
 
 function note(text, stay) { const n = $('#note'); n.textContent = text || ''; n.hidden = !text; clearTimeout(noteTimer); if (text && !stay) noteTimer = setTimeout(() => { n.hidden = true; }, 7000); }
@@ -191,13 +192,18 @@ for (const b of $$('[data-tab]')) b.onclick = e => { e.preventDefault(); if (!ov
 
 // ---------------------------------------------------------------- the end, and the heartbeat
 function bye(head, text) { over = true; if ($('#box').open) $('#box').close(); note(''); go('bye'); put($('#bye h1'), head); put($('#bye p'), text); $('.top nav').hidden = true; $('#finish').hidden = true; }
+const working = () => !!(S && (S.job || S.queue.length) || sending || line.length);
 $('#finish').onclick = async () => {
-  const busy = S && (S.job || S.queue.length) || sending || line.length; if (busy && !await box('It is still copying', ['If you finish now, the copying stops. What is saved stays saved, and you can go on later.'], 'Stop and finish', 'Keep going')) return;
+  const busy = working(); if (busy && !await box('It is still copying', ['If you finish now, the copying stops. What is saved stays saved, and you can go on later.'], 'Stop and finish', 'Keep going')) return;
   if (await tell('quit', { sure: !!busy })) bye('Finished', 'The kit is closed. Before you pull the drive out, use "Safely Remove Hardware" next to the clock. Then you can close this tab.');
 };
+// Closing the page is the same as Finish, so nothing keeps the drive busy. While it copies, the browser asks first.
+addEventListener('beforeunload', e => { if (!over && working()) e.preventDefault(); });
+addEventListener('pagehide', () => { if (!over) fetch('/api/leave', { method: 'POST', keepalive: true, headers: { 'X-Kit': sessionStorage.kit || '' }, body: JSON.stringify({ page }) }).catch(() => { }); });
+addEventListener('pageshow', e => { if (e.persisted) location.reload(); });      // back to a page that said it was closed
 async function beat() {
   if (over) return; let wait = 1500;
-  try { const j = await ask('state'); $('nav [data-tab=kit]').hidden = !j.kit; if (misses > 2) note(''); misses = 0; show(j); wait = j.job || j.queue.length ? 600 : j.sum.wait ? 500 : 2500; }
+  try { const j = await ask('state', { page }); $('nav [data-tab=kit]').hidden = !j.kit; if (misses > 2) note(''); misses = 0; show(j); wait = j.job || j.queue.length ? 600 : j.sum.wait ? 500 : 2500; }
   catch (e) { if (e.old) { bye('Open the kit again', 'This page belongs to an earlier start. Double-click "Open VamooseKit" on your drive.'); return; } if (++misses > 2) note('The helper does not answer. If it was closed, double-click "Open VamooseKit" on your drive.', true); }
   setTimeout(beat, wait);
 }
